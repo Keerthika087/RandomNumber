@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Number </title>
+    <style>
+      .container{
+          width: 50%;
+          background-color: antiquewhite;
+          color: black;
+          margin: 100px auto 250px;
+          padding: 20px;
+          text-align: center;
+          border: 1px solid black;
+          border-radius: 3px;
+          box-sizing: border-box;
+          
+         
+      }
+
+      .inp label{
+        display: block;
+        margin: 10px;
+        padding: 5px;
+      }
+
+      .inp input{
+        padding: 5px;
+        border-radius: 2px;
+        width: 80%;
+      }
+      button{
+        padding: 10px;
+        background-color: rgb(234, 153, 71);
+        margin: 10px;
+        width: 30%;
+        border-radius: 3px;
+      }
+
+    </style>
+</head>
+<body>
+    
+      <div class="container">
+
+            <h1>Random Number Generator game...</h1>
+
+            <div class="inp">
+                <label for="input"> Enter a Number  between 1 to 10</label>
+                <input  id="input" type="number" name="datafromUser">
+
+            </div>
+            <button  id="submitBtn" onclick="check()">
+                submit 
+            </button>
+
+            <h3 id="result"></h3>
+            <h4 id="score"> your Score: 10 </h4>
+
+            <button id="restartbtn"  onclick="restartGame()">Restart ..</button>
+
+      </div>
+
+
+      <script>
+
+       
+            var score =10;
+            
+          
+            function check(){
+
+                
+    
+
+            var num = Number(document.getElementById("input").value);
+            var result= document.getElementById("result");
+            var randomnum= Math.floor(Math.random()*10)+1;
+            console.log(num);
+            console.log(randomnum)
+
+            if(randomnum==num){
+                console.log("true ");
+                result.innerHTML=" You win ..";
+            }
+            else{
+
+                score=score-1;
+                document.getElementById("score").innerHTML="Score :"+score;
+              
+                 if (score === 0) {
+                       result.innerHTML = "Game Over 💀";
+                         document.getElementById("submitBtn").disabled = true;
+                 } else {
+                        result.innerHTML = "Wrong ❌ Try again!";
+                  }
+                   }
+
+
+             
+
+          }
+
+          function restartGame() {
+                  score = 10;
+
+                      document.getElementById("score").innerHTML = "Score: 10";
+                      document.getElementById("result").innerHTML = "";
+                     document.getElementById("input").value = "";
+
+                      document.getElementById("submitBtn").disabled = false;
+}
+          
+
+
+      </script>
+</body>
+</html>
